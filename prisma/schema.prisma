@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output   = "../src/generated"
 }
 
 datasource db {
@@ -15,6 +15,7 @@ model User {
 
 model Article {
   id     Int    @id @default(autoincrement())
+  createdAt DateTime @db.Date() 
   url    String @unique
   title  String
   users User[]
