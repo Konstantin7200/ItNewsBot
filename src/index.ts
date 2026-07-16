@@ -21,6 +21,7 @@ const telegramBot=new TelegramBot(telegramToken,{polling:true})
 
 
 telegramBot.onText(/.*/,(msg)=>{
+  //msg.from?.id
   console.log(msg.text)
   telegramBot.sendMessage(msg.chat.id,msg.text!)
 })
