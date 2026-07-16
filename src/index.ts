@@ -1,7 +1,8 @@
 import express from "express";
-import { TelegramBot } from "node-telegram-bot-api";
+import { Bot, Context } from "node-telegram-bot-api/node";
+import { run } from "node-telegram-bot-api/node";
 import "dotenv/config";
-import { articleService } from "./services/articleService";
+import { userRepository } from "./repositories/userRepository";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -9,16 +10,19 @@ const telegramToken = process.env.TELEGRAM_TOKEN;
 if (telegramToken === undefined) {
   throw Error("No telegram token provided");
 }
-const telegramBot = new TelegramBot(telegramToken, { polling: true });
+const bot = new Bot(telegramToken);
 
-telegramBot.onText(/.*/, (msg) => {
-  //msg.from?.id
-  console.log(msg.text);
-  telegramBot.sendMessage(msg.chat.id, msg.text!);
+bot.command("start",(ctx)=>{
+  userRepository.addUser({telegramId:ctx.chatId!});
+})
+bot.hears(/.*/, (ctx) => {
+  console.log(ctx.message?.text);
+  ctx.reply(ctx.message?.text ?? "");
 });
 
 app.use(express.json());
-
 app.listen(port);
+
+run(bot);
 
 export default app;
